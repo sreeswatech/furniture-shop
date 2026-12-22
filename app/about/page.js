@@ -10,10 +10,7 @@ export default function AboutPage() {
   return (
     <section className="page-section">
       <div className="container">
-        <div
-          className="promo-banner"
-          style={{ marginBottom: 48, gridTemplateColumns: '1.1fr 0.9fr' }}
-        >
+        <div className="promo-banner about-banner">
           <div>
             <div className="hero-eyebrow">
               <span>OUR STORY</span>

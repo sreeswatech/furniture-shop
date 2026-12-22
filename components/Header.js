@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { shop } from '@/lib/data';
@@ -14,6 +15,7 @@ const navLinks = [
 
 export default function Header() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   const {
     cartCount,
     wishlist,
@@ -89,8 +91,60 @@ export default function Header() {
           <Link href="/shop/" className="btn-primary btn-primary-sm">
             Shop Now
           </Link>
+
+          <button
+            type="button"
+            className="icon-btn mobile-menu-btn"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M4 7h16" />
+                <path d="M4 12h16" />
+                <path d="M4 17h16" />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          <div className="container mobile-nav-inner">
+            {navLinks.map((link) => {
+              const isActive =
+                link.href === '/'
+                  ? pathname === '/'
+                  : pathname.startsWith(link.href.replace('/#', '/'));
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`mobile-nav-link ${isActive && !link.href.includes('#') ? 'active' : ''}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/shop/"
+              className="btn-primary"
+              style={{ marginTop: 8, width: '100%' }}
+              onClick={() => setMenuOpen(false)}
+            >
+              Shop Now
+            </Link>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

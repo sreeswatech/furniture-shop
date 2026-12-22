@@ -6,10 +6,7 @@ export default function Contact() {
   return (
     <section className="page-section">
       <div className="container">
-        <div
-          className="promo-banner"
-          style={{ gridTemplateColumns: '1fr 1fr', alignItems: 'start' }}
-        >
+        <div className="promo-banner contact-banner">
           <div>
             <div className="hero-eyebrow">
               <span>VISIT &amp; CONNECT</span>
